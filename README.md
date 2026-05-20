@@ -1,14 +1,158 @@
 # Image PPT Skills
 
-This repository contains a reusable PPT prompt/design skill and related examples for creating high-quality presentation decks.
+一个用于生成高质量 PPT 提示词的可复用 Skill 仓库。它的核心目标不是套固定模板，而是先判断内容类型，再匹配合适的页面结构、版式逻辑和视觉表达方式，把项目、产品、课程、科研、商业计划、比赛答辩等内容转化为更适合生成 PPT 的结构化提示词。
 
-## Contents
+English summary: this repository contains a reusable PPT prompt/design skill for turning raw project or business content into structured, layout-aware presentation generation prompts.
 
-- `universal_ppt_prompt_design_skill.md` - universal PPT prompt design skill
-- `PaperFlow.pptx` - example presentation deck
-- `PaperFlow项目文档.pdf` - project reference document
-- `*.png` - exported slide/image examples
+## 这个仓库是什么
 
-## Usage
+`Image-PPT-skills` 收录了一个通用 PPT 提示词设计 Skill，以及一组 PaperFlow 项目的示例材料。这个 Skill 可以帮助使用者把零散文案、项目资料或汇报内容拆解成可生成 PPT 的页面提示词。
 
-Read `universal_ppt_prompt_design_skill.md` and adapt the workflow to turn project, product, research, course, or business content into structured PPT generation prompts.
+它强调三件事：
+
+- 先理解用户目标，而不是直接生成页面。
+- 先判断页面内容类型，而不是所有页面都套同一种版式。
+- 让版式服务内容逻辑，而不是只追求表面好看。
+
+## 适用场景
+
+这个 Skill 适合用于以下类型的 PPT 生成或改写任务：
+
+- 产品发布会 PPT
+- 项目路演 PPT
+- 商业计划书 PPT
+- 科研项目展示 PPT
+- 技术架构汇报 PPT
+- 课程或教学展示 PPT
+- 工作总结与复盘 PPT
+- 比赛答辩 PPT
+- 方案汇报 PPT
+- 品牌介绍 PPT
+- 案例展示 PPT
+- 数据分析报告 PPT
+- 政企、学校、企业宣传 PPT
+
+只要输入内容需要被整理成正式、清晰、有视觉结构的演示文稿，都可以用这个 Skill 作为提示词设计框架。
+
+## 核心文件
+
+| 文件 | 说明 |
+|---|---|
+| `universal_ppt_prompt_design_skill.md` | 核心 Skill 文档，包含 PPT 提示词设计流程、页面类型判断、版式选择规则和输出规范。 |
+| `PaperFlow.pptx` | 示例 PPT 文件，可作为 Skill 应用后的成品参考。 |
+| `PaperFlow项目文档.pdf` | PaperFlow 项目资料，用于理解示例 PPT 的内容来源。 |
+| `1.png` - `19.png` | PPT 页面或视觉效果导出图，可作为风格和排版参考。 |
+| `.gitignore` | 忽略系统文件和 Office 临时文件。 |
+
+## Skill 的工作方式
+
+这个 Skill 的工作流主要分为四步。
+
+### 1. 理解目标
+
+先判断用户要做的是哪类 PPT，例如正式汇报、产品发布、比赛答辩、商业路演、科研展示、技术讲解或课程展示。不同目标对应不同的信息密度、语气、视觉层级和页面节奏。
+
+### 2. 拆分内容
+
+把用户提供的原始文案拆成：
+
+- 主标题
+- 副标题
+- 核心结论
+- 一级模块
+- 二级要点
+- 关键数字、时间、金额、比例、阶段或步骤
+- 需要保留的因果关系
+- 需要拆页的复杂内容
+
+原则是一页只表达一个核心主题。大段文字需要被改写成短句、标签、模块、流程节点或图示结构。
+
+### 3. 判断页面类型
+
+每一页生成提示词前，先判断它属于哪种内容类型。常见页面包括封面页、背景页、痛点页、方案页、价值页、流程页、架构页、模块页、数据页、对比页、案例页、未来规划页和结尾页。
+
+不同页面类型对应不同版式。例如：
+
+- 痛点页更适合痛点地图、用户旅程断点、三座大山结构。
+- 流程页更适合时间轴、轨道图、阶段图、流水线结构。
+- 架构页更适合分层架构、中央编排、数据流向结构。
+- 数据页更适合仪表盘、趋势图、对比矩阵。
+- 结尾页更适合极简标语和品牌主视觉。
+
+### 4. 输出页面提示词
+
+最终输出的不是简单描述，而是面向 PPT 生成的完整页面提示词，通常包括：
+
+- 页面目标
+- 页面标题
+- 内容层级
+- 推荐版式
+- 视觉风格
+- 图形结构
+- 信息分布
+- 色彩与字体方向
+- 需要避免的错误做法
+
+## 如何使用
+
+1. 打开 `universal_ppt_prompt_design_skill.md`。
+2. 把用户提供的项目资料、汇报文案或主题内容输入给模型。
+3. 按 Skill 的流程先判断 PPT 类型和页面内容类型。
+4. 为每一页生成独立的 PPT 页面提示词。
+5. 将提示词用于 PPT 生成、PPT 自动化工具、设计 Agent 或人工排版。
+6. 参考 `PaperFlow.pptx` 和导出的 PNG 图片检查最终视觉质量。
+
+## 推荐输入格式
+
+使用这个 Skill 时，可以按下面格式提供内容：
+
+```text
+PPT 类型：项目路演 / 产品发布 / 技术汇报 / 商业计划书 / 比赛答辩
+目标受众：投资人 / 评委 / 客户 / 内部管理层 / 学生
+项目名称：
+核心内容：
+已有资料：
+期望风格：
+页数要求：
+必须保留的信息：
+```
+
+## 示例提示
+
+```text
+请使用 universal_ppt_prompt_design_skill.md 的方法，把下面的项目文档拆解成 12 页项目路演 PPT 提示词。
+要求每页先判断内容类型，再给出页面目标、标题、版式结构、视觉风格和具体生成提示词。
+```
+
+## 设计原则
+
+- 不把所有页面做成同一种卡片布局。
+- 不在一页里同时讲背景、痛点、方案、优势和案例。
+- 不把大段文字直接塞进 PPT。
+- 不为了装饰而添加无意义图形。
+- 优先让信息关系清楚，再追求视觉冲击力。
+- 页面结构要能解释内容，而不是只做表面排版。
+
+## 示例材料说明
+
+仓库中的 `PaperFlow.pptx`、`PaperFlow项目文档.pdf` 和 PNG 图片用于展示这个 Skill 在真实项目材料上的应用方式。你可以把它们当作参考案例，观察原始项目资料如何被转化为更清晰的 PPT 页面结构。
+
+## 适合谁使用
+
+- 需要快速生成高质量 PPT 提示词的人
+- 使用 AI 工具制作演示文稿的人
+- 做产品、项目、科研或商业汇报的人
+- 需要把长文档压缩成演示结构的人
+- 想建立自己 PPT 生成工作流的设计师、运营、产品经理或学生
+
+## 后续可扩展方向
+
+- 增加更多行业专用 Skill，例如医疗、教育、金融、AI 产品、SaaS、制造业等。
+- 增加英文版 PPT prompt skill。
+- 增加自动拆页模板。
+- 增加更多真实项目的前后对比案例。
+- 增加适配不同 PPT 生成工具的输出格式。
+
+## License
+
+目前未指定开源许可证。正式对外复用前，建议补充 `LICENSE` 文件，明确使用、修改和分发规则。
